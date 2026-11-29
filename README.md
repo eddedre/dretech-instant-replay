@@ -86,7 +86,7 @@ Instant Replay is free software under the GNU General Public License v2.0 (see [
 It includes code from OBS Studio and from multi-chat. This page holds the installers only. Under
 GPLv2 section 3(b), the complete corresponding source code for any release is available on request,
 for no more than the cost of providing it, for at least three years after the last release. Email
-the contact below, name the release (for example `v0.1.0`) and put the tag in the subject.
+the contact below, name the release (for example `v0.1.2`) and put the tag in the subject.
 
 ## Contact
 
