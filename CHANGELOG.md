@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.1.3] - 2026-12-07
+
+A small update, mostly for streamers who record to a network drive.
+
+- Clips filed within the same drive or network share are renamed in place instead of copied again, so filing a clip no longer reads and writes the whole file once more over the network while you stream.
+- The installer's last page shows the standard message again.
+
 ## [0.1.2] - 2026-11-30
 
 First public release of Instant Replay for OBS Studio, for Twitch and YouTube streamers.
