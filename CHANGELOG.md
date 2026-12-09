@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.1.4] - 2026-12-08
+
+A small fix for removing the plugin.
+
+- Uninstalling while OBS is open now asks you to close OBS first. Before, it left the plugin file behind while reporting success, and OBS kept loading the plugin. If that happened to you, close OBS and delete `C:\ProgramData\obs-studio\plugins\dretech-instant-replay\`.
+
 ## [0.1.3] - 2026-12-07
 
 A small update, mostly for streamers who record to a network drive.

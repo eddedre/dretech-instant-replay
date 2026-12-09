@@ -68,8 +68,13 @@ check off in the setup wizard. See what changed in the [changelog](CHANGELOG.md)
 
 ## Uninstall
 
-Open Windows Settings, go to Apps, find **Instant Replay** in the list and choose Uninstall.
-Your clips stay where they are.
+Close OBS, then open Windows Settings, go to Apps, find **Instant Replay** in the list and
+choose Uninstall. If OBS is still open, the uninstaller asks you to close it first. Your clips
+stay where they are.
+
+If you uninstalled version 0.1.3 or earlier while OBS was open, the plugin can still load
+without an entry in Apps. Close OBS and delete the folder
+`C:\ProgramData\obs-studio\plugins\dretech-instant-replay\` to finish removing it.
 
 ## Troubleshooting
 
