@@ -1,25 +1,18 @@
 # Instant Replay for OBS
 
-Let your viewers replay the moment. When someone types `!replay` in your Twitch or YouTube chat,
-the last seconds of your stream play back on screen, straight from OBS's own replay buffer.
-`!clip` saves the moment to disk without showing it. Everything runs inside OBS on your PC:
-no website, no account, no browser source.
-
-![The Instant Replay dock in OBS](docs/dock.png)
+Let your viewers replay the moment. When someone types `!replay` in your Twitch chat, the last
+seconds of your stream play back on screen. Everything runs inside OBS on your PC: no website, no
+account, no browser source.
 
 ## Features
 
-- `!replay` plays the last 10 to 120 seconds on stream, with an optional fade and slow motion.
-- `!clip My title` saves a clip with a title, without showing it.
-- Viewer voting (on by default): a replay plays when enough viewers ask for it. A moderator's
-  `!replay` approves it straight away.
-- Choose who can use each command: everyone, subscribers and members, moderators, or only you.
+- `!replay` plays the last 5 to 120 seconds on stream (30 by default).
+- Choose who can use the command: everyone, subscribers, moderators, or only you.
 - Cooldowns per viewer and for everyone, so chat cannot spam replays.
-- Twitch and YouTube at the same time. Chat is read only: no logins, no bot account.
-- Clips are filed by date: `Videos\Instant Replays\2026-12-01\Replays` and `...\Clips`.
-- A setup wizard that does the OBS side for you: replay buffer, replay scene, folders, commands.
-- A dock with the chat connections and the replay status, and an on/off switch in the dock,
-  in Tools > Instant Replay and as OBS hotkeys.
+- Twitch chat, read only: no logins, no bot account.
+- Clips are written to your Videos folder, `Videos\Instant Replays`, one folder per day, and stay
+  there. You can point the plugin at another folder, a NAS included.
+- An update check when OBS starts, with a pop-up offering the new version.
 
 ## Requirements
 
@@ -34,22 +27,37 @@ no website, no account, no browser source.
 3. Windows may say "Windows protected your PC" because the installer is not code signed.
    Click **More info**, then **Run anyway**. Updates installed from inside OBS do not show this;
    it appears only for an installer you download in your browser.
-4. Start OBS. The setup wizard opens by itself.
+4. Start OBS.
 
 ![Windows SmartScreen: More info, then Run anyway](docs/smartscreen.png)
 
 ## First setup
 
-The wizard asks for your Twitch channel and YouTube channel (your @handle), how long a replay is,
-which scenes show replays, where clips are saved, and who can use each command. You can open it
-again any time from **Tools > Instant Replay > Setup...**.
+In OBS, open **Tools > Instant Replay Setup...**. Set your Twitch channel, who can use the command,
+the replay length, the clip folder and the cooldowns, tick the scenes you want replays over, press
+**Build replay scene**, then **Save**. Save applies right away, no OBS restart, and **Test replay**
+posts one test command so you can see it work.
+
+You can also set everything by hand: create a scene named `Instant Replay` with one Media Source in
+it named `Instant Replay Media`, add that scene as a hidden Scene item in every scene you want
+replays over, and write your Twitch channel into `settings.json`, in
+`%APPDATA%\obs-studio\plugin_config\dretech-instant-replay\settings.json`:
+
+```json
+{ "twitch_channel": "yourchannel" }
+```
+
+Every other key is optional; the defaults are documented in the repository's setup guide. Keys the
+setup window does not own are read once at OBS start, so edit those with OBS closed and restart OBS
+to pick up a change.
+
+Then start streaming or recording. The plugin records the replay itself and starts when you do.
 
 ## Commands
 
 | Command | Who (default) | What it does |
 |---|---|---|
-| `!replay` | Everyone | Starts or joins a vote; plays the replay on stream |
-| `!clip` or `!clip My title` | Moderators and you | Saves a clip to disk, not shown on stream; the title is optional |
+| `!replay` | Everyone | Plays the last few seconds on stream |
 
 ## Updates
 
@@ -57,11 +65,11 @@ Instant Replay checks for a new version when OBS starts. When one is out, OBS sh
 "New update available" with **Update Now**, **Remind me Later** and **Skip Version**.
 Update Now downloads the update in the background and installs it when you close OBS
 (Windows asks for permission once). It never interrupts a stream, and you can turn the
-check off in the setup wizard. See what changed in the [changelog](CHANGELOG.md).
+check off in `settings.json`. See what changed in the [changelog](CHANGELOG.md).
 
 ## Privacy
 
-- Chat is read from public Twitch and YouTube chat, read only.
+- Chat is read from public Twitch chat, read only.
 - The update check downloads two small files from this GitHub page. It sends no account, ID or
   settings; like any web request, GitHub sees your IP address.
 - Clips never leave your PC.
@@ -78,10 +86,9 @@ without an entry in Apps. Close OBS and delete the folder
 
 ## Troubleshooting
 
-- **No replay plays:** check the dock. Instant Replay must be on, chat must say Connected, the
-  replay buffer must be on, and the scene you are live on must be ticked in the setup wizard.
-  Commands are ignored until the setup wizard is finished.
-- **YouTube says "Waiting":** it connects by itself when your stream starts.
+- **No replay plays:** check that you are streaming or recording, that the hidden `Instant Replay`
+  item is in the scene you are live on (Tools > Instant Replay Setup... builds it), and that your
+  Twitch channel is set.
 - **More detail:** start OBS with `--verbose` (add it to the OBS shortcut's Target), then
   Help > Log Files > View Current Log has a line for every command it ignored and why.
 
